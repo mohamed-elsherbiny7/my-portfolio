@@ -1,0 +1,116 @@
+:root {
+  --color-page: #101010;
+  --color-surface: #1b1b1b;
+  --color-surface-raised: #222222;
+  --color-muted-surface: #242424;
+  --color-panel: var(--color-surface);
+  --color-panel-raised: var(--color-surface-raised);
+  --color-accent: #ff6900;
+  --color-accent-light: #ff8a00;
+  --color-accent-text: #ff8a00;
+  --color-accent-hover: #ff8a00;
+  --color-copy: #a3a3a3;
+  --color-muted: #a3a3a3;
+  --color-bright: #f5f5f5;
+  --color-fg: #f5f5f5;
+  --color-stroke: #424242;
+  --color-border: #424242;
+  --color-border-strong: #3e3e3e;
+  --color-on-accent: #111111;
+  --font-display: "Poppins", "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--color-copy);
+  background: var(--color-page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+:root[data-theme="light"] {
+  --color-page: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f3f4f6;
+  --color-muted-surface: #f3f4f6;
+  --color-panel: var(--color-surface);
+  --color-panel-raised: var(--color-surface-raised);
+  --color-accent: #c2410c;
+  --color-accent-light: #ea580c;
+  --color-accent-text: #c2410c;
+  --color-accent-hover: #9a3412;
+  --color-copy: #4b5563;
+  --color-muted: #6b7280;
+  --color-bright: #111111;
+  --color-fg: #111111;
+  --color-stroke: #d1d5db;
+  --color-border: #d1d5db;
+  --color-border-strong: #9ca3af;
+  --color-on-accent: #ffffff;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    background: var(--color-page);
+  }
+
+  body,
+  button,
+  a {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    color: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    color: var(--color-page);
+    background: var(--color-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-text);
+    outline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
