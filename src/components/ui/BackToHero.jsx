@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 
-const SCROLL_DURATION_MS = 1200
+const SCROLL_DURATION_MS = 1150
 
 function easeInOutCubic(value) {
   return value < 0.5
@@ -72,10 +72,12 @@ export default function BackToHero() {
           aria-label="Back to hero section"
           title="Back to hero"
           onClick={handleBackToHero}
-          initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.92 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 22, scale: 0.86 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.94 }}
-          transition={reduceMotion ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 320, damping: 24 }}
+          whileHover={reduceMotion ? undefined : { y: -3 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.96 }}
         >
           <span aria-hidden="true">↑</span>
         </motion.button>

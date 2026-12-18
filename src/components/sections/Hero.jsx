@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import profileImage from '../../assets/mohamed-hero.png'
 import { heroContent } from '../../data/portfolio'
 import { useSectionNavigation } from '../../hooks/useSectionNavigation'
-import { HeroEntrance } from '../motion/Motion'
+import { HeroEntrance, HeroPortrait } from '../motion/Motion'
 import { motionEase } from '../motion/constants'
 import { getSectionUrl } from '../../data/navigation'
 import ArrowLink from '../ui/ArrowLink'
@@ -18,7 +18,7 @@ export default function Hero() {
     <section className="hero-section" id="hero">
       <div className="hero-copy">
         <HeroEntrance as="p" className="eyebrow" delay={0.02}><span /> {heroContent.role}</HeroEntrance>
-        <HeroEntrance as="h1" className="hero-title" delay={0.1}>
+        <HeroEntrance as="h1" className="hero-title" delay={0.12}>
           {heroContent.headline}{' '}
           <motion.em
             initial={reduceMotion ? false : { opacity: 0, y: -12 }}
@@ -28,10 +28,10 @@ export default function Hero() {
             {heroContent.highlight}
           </motion.em>
         </HeroEntrance>
-        <HeroEntrance as="p" className="hero-description" delay={0.2}>
+        <HeroEntrance as="p" className="hero-description" delay={0.22}>
           {heroContent.description}
         </HeroEntrance>
-        <HeroEntrance className="hero-actions" delay={0.28}>
+        <HeroEntrance className="hero-actions" delay={0.32}>
           <ArrowLink
             className="primary-button"
             href={getSectionUrl('work')}
@@ -45,19 +45,14 @@ export default function Hero() {
         </HeroEntrance>
       </div>
 
-      <motion.div
-        className="portrait-wrap"
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
-        animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
-        transition={{ duration: 0.85, delay: 0.16, ease: motionEase }}
-      >
+      <HeroPortrait className="portrait-wrap">
         <div className="portrait-frame">
           <img src={profileImage} alt="Mohamed El-Sherbiny" />
         </div>
-        <HeroEntrance as="div" className="portrait-tag" delay={0.46}>
+        <HeroEntrance as="div" className="portrait-tag" delay={0.42}>
           <AvailabilityBadge />
         </HeroEntrance>
-      </motion.div>
+      </HeroPortrait>
     </section>
   )
 }
